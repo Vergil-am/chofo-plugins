@@ -1,0 +1,87 @@
+{
+  "name": "Chofo anime plugins",
+  "version": "__VERSION__",
+  "description": "Anime, films and series, mostly with Arabic subs or dubs",
+  "scrapers": [
+    {
+      "id": "anime4up",
+      "name": "Anime4up",
+      "version": "__VERSION__",
+      "description": "animee4up.com: HLS from its own servers, MP4 from mp4upload / mixdrop",
+      "filename": "anime4up.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "witanime",
+      "name": "WitAnime",
+      "version": "__VERSION__",
+      "description": "witanime.site (yuzono): Arabic subs from Yonaplay, Videa, Hgcloud, Mp4upload and more",
+      "filename": "witanime.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "egydead",
+      "name": "EgyDead",
+      "version": "__VERSION__",
+      "description": "egydead.live (yuzono): films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p",
+      "filename": "egydead.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "anime3rb",
+      "name": "Anime3rb",
+      "version": "__VERSION__",
+      "description": "anime3rb.com (ani-cli-arabic): Arabic subs, MP4 1080p / 720p / 480p from vid3rb",
+      "filename": "anime3rb.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "animeslayer",
+      "name": "Anime Slayer",
+      "version": "__VERSION__",
+      "description": "anslayer.com (ani-cli-arabic): Arabic subs, its own CDN plus MediaFire / Mp4Upload / OK.ru",
+      "filename": "animeslayer.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "animeify",
+      "name": "Animeify",
+      "version": "__VERSION__",
+      "description": "animeify.net (ani-cli-arabic): Arabic subs, MediaFire 1080p / 720p / 480p",
+      "filename": "animeify.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "hianime",
+      "name": "HiAnime",
+      "version": "__VERSION__",
+      "description": "HiAnime's ZokoAnime server (ani-cli-arabic): English sub and dub, HLS, with subtitles",
+      "filename": "hianime.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["en"],
+      "enabled": true
+    },
+    {
+      "id": "stardima",
+      "name": "Stardima",
+      "version": "__VERSION__",
+      "description": "stardima (ani-cli-arabic): Arabic dubs and subs of anime, cartoons and films",
+      "filename": "stardima.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    }
+  ]
+}

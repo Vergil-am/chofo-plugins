@@ -1,0 +1,6 @@
+{
+  "name": "chofo-plugins",
+  "private": true,
+  "scripts": { "build": "./build.sh", "serve": "./build.sh serve" },
+  "devDependencies": { "crypto-js": "^4.2.0" }
+}
