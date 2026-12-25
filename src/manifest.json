@@ -34,6 +34,16 @@
       "enabled": true
     },
     {
+      "id": "egybest",
+      "name": "EgyBest",
+      "version": "__VERSION__",
+      "description": "egybest.la: films and series with Arabic subs or dubs, HLS, mostly 720p",
+      "filename": "egybest.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "anime3rb",
       "name": "Anime3rb",
       "version": "__VERSION__",

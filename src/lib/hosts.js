@@ -615,6 +615,10 @@ var Hosts = (function () {
     [/drive\.google|drive\.usercontent\.google/i, gdrive],
     [/pixeldrain/i, pixeldrain],
     [/streamtape|strtape|stape|tapecontent/i, streamtape],
+    // EgyBest's hosts. Their links only answer to the user agent that opened the page.
+    [/egybestvid/i, function (u) { return packedPage(u, "EgyBestVid"); }],
+    [/vidspeeds?\./i, function (u) { return packedPage(u, "VidSpeed"); }],
+    [/mp4plus/i, function (u) { return packedPage(u, "Mp4Plus"); }],
     [/forafile|vidtube|watchtube/i, function (u) { return packedPage(u, u.split("/")[2]); }]
   ];
 

@@ -19,6 +19,7 @@ To get newer versions later, press **Refresh** next to the repository.
 |---|---|---|
 | Anime4up, WitAnime, Anime3rb, Anime Slayer, Animeify | anime | Arabic subs |
 | EgyDead | films, series and anime | Arabic subs and dubs |
+| EgyBest | films and series | Arabic subs and dubs |
 | Stardima | anime, cartoons and films | Arabic subs and dubs |
 | HiAnime | anime | English subs and dubs |
 
