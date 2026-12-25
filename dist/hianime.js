@@ -981,7 +981,7 @@ var Hosts = (function () {
       url: cfg.src,
       quality: quality,
       provider: "ZokoAnime",
-      language: kind === "dub" ? "en" : "ja",
+      language: "en", // the dub, or English subs: what to show on the link
       headers: headers,
       subtitles: (cfg.subtitles || []).filter(function (s) { return s && s.src; }).map(function (s) {
         var label = String(s.label || s.lang || "");

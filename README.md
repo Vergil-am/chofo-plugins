@@ -1,7 +1,19 @@
 # Chofo plugins
 
-Stream plugins for Chofo, in Nuvio's plugin format. To add them, paste the address of
-`dist/manifest.json` in Settings → Plugins.
+Stream plugins for Chofo, in Nuvio's plugin format.
+
+## Install
+
+1. In Chofo, open **Settings → Plugins**.
+2. Paste this link and press **Add**:
+
+   ```
+   https://raw.githubusercontent.com/Vergil-am/chofo-plugins/main/dist/manifest.json
+   ```
+
+To get newer versions later, press **Refresh** next to the repository.
+
+## Plugins
 
 | Plugin | Finds | Language |
 |---|---|---|
