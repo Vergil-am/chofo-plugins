@@ -24,6 +24,16 @@
       "enabled": true
     },
     {
+      "id": "ristoanime",
+      "name": "RistoAnime",
+      "version": "__VERSION__",
+      "description": "ristoanime.cc: anime series and films with Arabic subs",
+      "filename": "ristoanime.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "egydead",
       "name": "EgyDead",
       "version": "__VERSION__",
@@ -34,11 +44,61 @@
       "enabled": true
     },
     {
+      "id": "myseed",
+      "name": "MySeed",
+      "version": "__VERSION__",
+      "description": "myseed.sbs (ArabSeed): films, series and anime with Arabic subs or dubs, MP4 1080p / 720p / 480p",
+      "filename": "myseed.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "tuktuk",
+      "name": "TukTuk Cinema",
+      "version": "__VERSION__",
+      "description": "tuktukcinemas.com: films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p",
+      "filename": "tuktuk.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "mycima",
+      "name": "MyCima",
+      "version": "__VERSION__",
+      "description": "mycima.fly: films, series and anime with Arabic subs or dubs, 720p, some 1080p",
+      "filename": "mycima.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "egybest",
       "name": "EgyBest",
       "version": "__VERSION__",
       "description": "egybest.la: films and series with Arabic subs or dubs, HLS, mostly 720p",
       "filename": "egybest.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "ahwak",
+      "name": "Ahwak TV",
+      "version": "__VERSION__",
+      "description": "ahwaktv1.best: Arabic and Turkish series, Arabic films and newer foreign ones, subs or dubs",
+      "filename": "ahwak.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "kirmalk",
+      "name": "Kirmalk",
+      "version": "__VERSION__",
+      "description": "maz.kirmalk.com: Arabic and Turkish series and films, dubbed or with Arabic subs",
+      "filename": "kirmalk.js",
       "supportedTypes": ["movie", "tv"],
       "contentLanguage": ["ar"],
       "enabled": true

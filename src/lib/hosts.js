@@ -107,9 +107,10 @@ var Hosts = (function () {
     return one(Glue.decodeHtml(m[1]).replace(/\\\//g, "/"), headers, null, "Mixdrop");
   }
 
-  async function packedPage(url, name) {
-    var text = Glue.unpack((await get(url, { referer: url })).text);
-    return one(firstMedia(text), { "User-Agent": UA, Referer: url }, text, name);
+  async function packedPage(url, name, from) {
+    var page = (await get(url, { referer: from || url })).text, text = Glue.unpack(page);
+    // Vidmoly packs another script and leaves the player's in the open.
+    return one(firstMedia(text) || firstMedia(page), { "User-Agent": UA, Referer: url }, text, name);
   }
 
   async function lulustream(url) {
@@ -619,6 +620,16 @@ var Hosts = (function () {
     [/egybestvid/i, function (u) { return packedPage(u, "EgyBestVid"); }],
     [/vidspeeds?\./i, function (u) { return packedPage(u, "VidSpeed"); }],
     [/mp4plus/i, function (u) { return packedPage(u, "Mp4Plus"); }],
+    [/lolololu\./i, function (u) { return packedPage(u, "Lolololu"); }], // TukTuk Cinema's older player
+    [/vidmoly\./i, function (u) { return packedPage(u, "Vidmoly"); }], // RistoAnime's main one (its SendVid links are "unavailable" clips)
+    [/\b1vid\./i, function (u) { return packedPage(u, "1Vid", "https://ahwaktv1.best/"); }], // Ahwak TV's own: opens only from there
+    [/fastvip\./i, function (u) { return packedPage(u, "FastVip"); }], // MyCima's
+    // Kirmalk's hosts, besides VidSpeed and Mp4Plus.
+    [/hdup\d+\./i, function (u) { return packedPage(u, "HDUP"); }],
+    [/hd-vk\./i, function (u) { return packedPage(u, "HD-VK"); }],
+    [/film77\./i, function (u) { return packedPage(u, "Film77"); }],
+    [/vidoba\./i, function (u) { return packedPage(u, "Vidoba"); }],
+    [/anafast\./i, function (u) { return packedPage(u, "Anafast"); }],
     [/forafile|vidtube|watchtube/i, function (u) { return packedPage(u, u.split("/")[2]); }]
   ];
 
@@ -630,6 +641,7 @@ var Hosts = (function () {
         var h = {};
         Object.keys(l.headers || {}).forEach(function (k) { h[k.toLowerCase()] = l.headers[k]; });
         var res = await Glue.fetchT(l.url, { headers: h }, 4000);
+        if (res.status === 404 || res.status === 410 || res.status >= 500) return Object.assign({}, l, { dead: true });
         var text = res.ok ? await res.text() : "";
         if (/RESOLUTION=/i.test(text)) return Object.assign({}, l, { quality: Glue.resolution(text) || l.quality });
       } catch (e) {

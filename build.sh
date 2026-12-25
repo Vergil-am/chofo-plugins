@@ -18,10 +18,11 @@ for plugin in src/plugins/*.js; do
   name="$(basename "$plugin" .js)"
   case "$name" in
     anime4up) lib=src/lib/anime4up-scraper.js ;;
+    ahwak|kirmalk|mycima) lib="src/lib/hosts.js src/lib/arabic.js" ;;
     *) lib=src/lib/hosts.js ;;
   esac
   { echo "// Built by build.sh: edit src/, not this file."
-    cat src/lib/common.js; echo; cat "$lib"; echo; cat "$plugin"; } > "$OUT/$name.js"
+    cat src/lib/common.js; echo; for l in $lib; do cat "$l"; echo; done; cat "$plugin"; } > "$OUT/$name.js"
   grep -q "\"filename\": \"$name.js\"" src/manifest.json || { echo "$name isn't listed in src/manifest.json" >&2; exit 1; }
 done
 sed "s/__VERSION__/$VERSION/g" src/manifest.json > "$OUT/manifest.json"

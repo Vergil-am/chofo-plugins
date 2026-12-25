@@ -18,8 +18,14 @@ To get newer versions later, press **Refresh** next to the repository.
 | Plugin | Finds | Language |
 |---|---|---|
 | Anime4up, WitAnime, Anime3rb, Anime Slayer, Animeify | anime | Arabic subs |
+| RistoAnime | anime series and films | Arabic subs |
 | EgyDead | films, series and anime | Arabic subs and dubs |
+| MySeed | films, series and anime | Arabic subs and dubs |
+| TukTuk Cinema | films, series and anime | Arabic subs and dubs |
+| MyCima | films, series and anime | Arabic subs and dubs |
 | EgyBest | films and series | Arabic subs and dubs |
+| Ahwak TV | Arabic and Turkish series, films | Arabic, subs and dubs |
+| Kirmalk | Arabic and Turkish series and films | Arabic, dubs and subs |
 | Stardima | anime, cartoons and films | Arabic subs and dubs |
 | HiAnime | anime | English subs and dubs |
 
