@@ -962,8 +962,9 @@ var Hosts = (function () {
  * What the site insists on:
  * - `sec-ch-ua` naming the same Chrome version as the User-Agent, else /sources answers 404
  * - no Referer on the gate
- * - about 20 requests a minute, not in bursts: requests go one a second, a few servers per
- *   episode, and the first 429 ends the run with what was found.
+ * - about 15 requests a minute, not in bursts. A server takes two, so requests go one a second,
+ *   servers are opened best first until the minute's requests are used, and the first 429 ends
+ *   the run with what was found.
  */
 (function (global) {
   "use strict";
@@ -980,17 +981,18 @@ var Hosts = (function () {
 
   // Best first: hosts that give several qualities or a fast file. Mega isn't here: its files are
   // encrypted and only play through a decrypting server, which plugins don't have.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "mp4upload", "videas", "mediafire", "4shared", "gofile", "workupload"];
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload"];
   var SKIP = ["mega", "linkbox", "transfer"];
-  var MAX_SERVERS = 5;
+  var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
-  var DEADLINE_MS = 25000; // the app stops a plugin after 30 s
+  var DEADLINE_MS = 28000; // the app stops a plugin after 30 s
 
   function limited() { var e = new Error("the site asks to slow down (429)"); e.limited = true; return e; }
 
   function createSession() {
     var jar = {}, nextAt = 0;
-    return async function request(path, options) {
+    async function request(path, options) {
+      request.count++;
       var now = Date.now(), wait = nextAt - now;
       nextAt = Math.max(now, nextAt) + GAP_MS;
       if (wait > 0) await new Promise(function (r) { setTimeout(r, wait); });
@@ -1001,7 +1003,9 @@ var Hosts = (function () {
       Glue.absorbCookies(res, jar);
       if (res.status === 429) throw limited();
       return res;
-    };
+    }
+    request.count = 0;
+    return request;
   }
 
   function slugs(html, kind) {
@@ -1050,7 +1054,7 @@ var Hosts = (function () {
     return { servers: servers, ajax: ajax };
   }
 
-  /** The few servers to open: originals before dubs, each host once before a host's second quality. */
+  /** The servers in the order to open them: originals before dubs, each host once before a host's second quality. */
   function pick(servers) {
     var seen = {};
     return servers.filter(function (s) { return SKIP.indexOf(s.label) < 0; })
@@ -1066,7 +1070,6 @@ var Hosts = (function () {
         return x;
       })
       .sort(function (a, b) { return a.foreign - b.foreign || a.again - b.again || a.host - b.host || a.tier - b.tier || a.i - b.i; })
-      .slice(0, MAX_SERVERS)
       .map(function (x) { return x.s; });
   }
 
@@ -1113,10 +1116,10 @@ var Hosts = (function () {
       if (!path) return;
       var list = await loadServers(request, path);
       var chosen = pick(list.servers), title = path.replace(/^\/watch\/(movie\/)?/, "").replace("/", " · ");
-      Glue.log(list.servers.length, "servers, opening", chosen.map(function (s) { return s.label + " " + s.tier; }).join(", "));
+      Glue.log(list.servers.length, "servers, in order:", chosen.map(function (s) { return s.label + " " + s.tier; }).join(", "));
 
       var pending = [];
-      for (var i = 0; i < chosen.length; i++) {
+      for (var i = 0; i < chosen.length && request.count + 2 <= MAX_REQUESTS; i++) {
         try {
           var url = await hostUrl(request, chosen[i], list.ajax);
           // The host is read while the next gate opens.
@@ -1133,6 +1136,7 @@ var Hosts = (function () {
           if (e.limited) break;
         }
       }
+      Glue.log("opened", i, "of", chosen.length, "with", request.count, "requests");
       await Promise.all(pending);
     }
 
