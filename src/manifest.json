@@ -34,6 +34,26 @@
       "enabled": true
     },
     {
+      "id": "kawaii",
+      "name": "Kawaii Anime",
+      "version": "__VERSION__",
+      "description": "kawaiianime.cc: anime series and films, 1080p, with Arabic and English subtitles",
+      "filename": "kawaii.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar", "en"],
+      "enabled": true
+    },
+    {
+      "id": "shahiid",
+      "name": "Shahiid Anime",
+      "version": "__VERSION__",
+      "description": "shahiid-anime.net: anime series and films with Arabic subs, many with Arabic dubs too, up to 1080p",
+      "filename": "shahiid.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "ristoanime",
       "name": "RistoAnime",
       "version": "__VERSION__",
@@ -129,6 +149,16 @@
       "version": "__VERSION__",
       "description": "laroza-tv.space: Arabic, Turkish, Indian and Western series and films, Arabic subs and dubs, mostly 720p",
       "filename": "laroza.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
+      "id": "filmcity",
+      "name": "FilmCity12",
+      "version": "__VERSION__",
+      "description": "filmcity12.com: films and series with Arabic subs, one file each from Yandex Disk",
+      "filename": "filmcity.js",
       "supportedTypes": ["movie", "tv"],
       "contentLanguage": ["ar"],
       "enabled": true

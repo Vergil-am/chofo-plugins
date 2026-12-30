@@ -150,5 +150,5 @@ globalThis.Arabic = (function (global) {
     }
   }
 
-  return { parse: parse, play: play, inWords: inWords, ORDINALS: Object.keys(ORDINALS) };
+  return { plain: plain, key: key, tmdb: tmdb, parse: parse, play: play, inWords: inWords, ORDINALS: Object.keys(ORDINALS) };
 })(globalThis);

@@ -18,6 +18,8 @@ To get newer versions later, press **Refresh** next to the repository.
 | Plugin | Finds | Language |
 |---|---|---|
 | Anime4up, WitAnime, Anime3rb, Anime Slayer, Animeify | anime | Arabic subs |
+| Kawaii Anime | anime series and films | Arabic and English subs |
+| Shahiid Anime | anime series and films | Arabic subs, many dubs |
 | RistoAnime | anime series and films | Arabic subs |
 | AnimeBlkom (asks to pass a Cloudflare check) | anime series and films | Arabic subs |
 | EgyDead | films, series and anime | Arabic subs and dubs |
@@ -25,6 +27,7 @@ To get newer versions later, press **Refresh** next to the repository.
 | TukTuk Cinema | films, series and anime | Arabic subs and dubs |
 | MyCima | films, series and anime | Arabic subs and dubs |
 | FaselHD (asks to pass a Cloudflare check) | films, series, anime and TV shows | Arabic subs, some dubs |
+| FilmCity12 | films and series | Arabic subs |
 | EgyBest | films and series | Arabic subs and dubs |
 | Ahwak TV | Arabic and Turkish series, films | Arabic, subs and dubs |
 | Kirmalk | Arabic and Turkish series and films | Arabic, dubs and subs |

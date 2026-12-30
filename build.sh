@@ -18,7 +18,7 @@ for plugin in src/plugins/*.js; do
   name="$(basename "$plugin" .js)"
   case "$name" in
     anime4up) lib=src/lib/anime4up-scraper.js ;;
-    ahwak|kirmalk|laroza|mycima) lib="src/lib/hosts.js src/lib/arabic.js" ;;
+    ahwak|filmcity|kirmalk|laroza|mycima) lib="src/lib/hosts.js src/lib/arabic.js" ;;
     *) lib=src/lib/hosts.js ;;
   esac
   { echo "// Built by build.sh: edit src/, not this file."
