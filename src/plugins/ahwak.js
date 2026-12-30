@@ -83,16 +83,6 @@
     };
   }
 
-  var UNITS = ["", "الاولي", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
-  var TENS = ["", "", "العشرون", "الثلاثون", "الاربعون", "الخمسون", "الستون", "السبعون", "الثمانون", "التسعون"];
-
-  /** 46 → "السادسة والاربعون", as the site writes it. Its search ignores numbers, but not these. */
-  function inWords(n) {
-    if (n <= 10) return UNITS[n];
-    var unit = n % 10 === 1 ? "الحادية" : UNITS[n % 10];
-    return n < 20 ? unit + " عشر" : unit ? unit + " و" + TENS[Math.floor(n / 10)] : TENS[n / 10];
-  }
-
   async function search(words) {
     var html = await get("/search.php?keywords=" + encodeURIComponent(words)), out = [], seen = {}, m;
     var re = /<a\s[^>]*?href="[^"]*watch\.php\?vid=([\w-]+)"[^>]*?title="([^"]+)"/g;
@@ -164,7 +154,7 @@
         id: id, mediaType: mediaType, season: season, episode: episode, search: search, open: open,
         queries: function (t, s, e) {
           if (s > 1) t += " الموسم " + (Arabic.ORDINALS[s - 1] || s);
-          return [t + " الحلقة " + e].concat(e < 100 ? [t + " الحلقة " + e + " " + inWords(e)] : []);
+          return [t + " الحلقة " + e].concat(e < 100 ? [t + " الحلقة " + e + " " + Arabic.inWords(e)] : []);
         }
       });
     }

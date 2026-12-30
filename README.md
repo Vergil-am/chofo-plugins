@@ -28,6 +28,7 @@ To get newer versions later, press **Refresh** next to the repository.
 | EgyBest | films and series | Arabic subs and dubs |
 | Ahwak TV | Arabic and Turkish series, films | Arabic, subs and dubs |
 | Kirmalk | Arabic and Turkish series and films | Arabic, dubs and subs |
+| Laroza | Arabic, Turkish, Indian and Western series and films | Arabic, subs and dubs |
 | Stardima | anime, cartoons and films | Arabic subs and dubs |
 | HiAnime | anime | English subs and dubs |
 

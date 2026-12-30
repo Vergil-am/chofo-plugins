@@ -124,6 +124,16 @@
       "enabled": true
     },
     {
+      "id": "laroza",
+      "name": "Laroza",
+      "version": "__VERSION__",
+      "description": "laroza-tv.space: Arabic, Turkish, Indian and Western series and films, Arabic subs and dubs, mostly 720p",
+      "filename": "laroza.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "anime3rb",
       "name": "Anime3rb",
       "version": "__VERSION__",

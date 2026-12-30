@@ -630,6 +630,7 @@ var Hosts = (function () {
     [/film77\./i, function (u) { return packedPage(u, "Film77"); }],
     [/vidoba\./i, function (u) { return packedPage(u, "Vidoba"); }],
     [/anafast\./i, function (u) { return packedPage(u, "Anafast"); }],
+    [/okhd\./i, function (u) { return packedPage(u, "OKHD"); }], // Laroza's first one
     [/forafile|vidtube|watchtube/i, function (u) { return packedPage(u, u.split("/")[2]); }]
   ];
 

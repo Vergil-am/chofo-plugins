@@ -916,6 +916,7 @@ var Hosts = (function () {
     [/film77\./i, function (u) { return packedPage(u, "Film77"); }],
     [/vidoba\./i, function (u) { return packedPage(u, "Vidoba"); }],
     [/anafast\./i, function (u) { return packedPage(u, "Anafast"); }],
+    [/okhd\./i, function (u) { return packedPage(u, "OKHD"); }], // Laroza's first one
     [/forafile|vidtube|watchtube/i, function (u) { return packedPage(u, u.split("/")[2]); }]
   ];
 
@@ -1002,6 +1003,16 @@ globalThis.Arabic = (function (global) {
       before: (d.seasons || []).reduce(function (n, s) { return s.season_number > 0 && s.season_number < season ? n + s.episode_count : n; }, 0),
       minutes: ep.runtime || null
     };
+  }
+
+  var UNITS = ["", "الاولي", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
+  var TENS = ["", "", "العشرون", "الثلاثون", "الاربعون", "الخمسون", "الستون", "السبعون", "الثمانون", "التسعون"];
+
+  /** 46 → "السادسة والاربعون", as these sites write it. Some of their searches ignore numbers, but not these. */
+  function inWords(n) {
+    if (n <= 10) return UNITS[n];
+    var unit = n % 10 === 1 ? "الحادية" : UNITS[n % 10];
+    return n < 20 ? unit + " عشر" : unit ? unit + " و" + TENS[Math.floor(n / 10)] : TENS[n / 10];
   }
 
   /** What a result's name says: its title's possible forms, year, season and episode. */
@@ -1096,7 +1107,7 @@ globalThis.Arabic = (function (global) {
     }
   }
 
-  return { parse: parse, play: play, ORDINALS: Object.keys(ORDINALS) };
+  return { parse: parse, play: play, inWords: inWords, ORDINALS: Object.keys(ORDINALS) };
 })(globalThis);
 
 /*

@@ -48,6 +48,16 @@ globalThis.Arabic = (function (global) {
     };
   }
 
+  var UNITS = ["", "الاولي", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
+  var TENS = ["", "", "العشرون", "الثلاثون", "الاربعون", "الخمسون", "الستون", "السبعون", "الثمانون", "التسعون"];
+
+  /** 46 → "السادسة والاربعون", as these sites write it. Some of their searches ignore numbers, but not these. */
+  function inWords(n) {
+    if (n <= 10) return UNITS[n];
+    var unit = n % 10 === 1 ? "الحادية" : UNITS[n % 10];
+    return n < 20 ? unit + " عشر" : unit ? unit + " و" + TENS[Math.floor(n / 10)] : TENS[n / 10];
+  }
+
   /** What a result's name says: its title's possible forms, year, season and episode. */
   function parse(id, title) {
     var t = plain(title).replace(/\s+/g, " ").trim(), dub = /مدبلج/.test(t);
@@ -140,5 +150,5 @@ globalThis.Arabic = (function (global) {
     }
   }
 
-  return { parse: parse, play: play, ORDINALS: Object.keys(ORDINALS) };
+  return { parse: parse, play: play, inWords: inWords, ORDINALS: Object.keys(ORDINALS) };
 })(globalThis);
