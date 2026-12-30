@@ -566,7 +566,8 @@ var Hosts = (function () {
     (d.props && d.props.streams && d.props.streams.data || []).forEach(function (q) {
       // Wide films are cropped ("1920x800"), so the width says which quality it is.
       var width = Number(String(q.resolution).split("x")[0]);
-      var quality = width >= 3000 ? "4K" : width >= 1700 ? "1080p" : width >= 1100 ? "720p" : width >= 800 ? "480p" : "360p";
+      // "source" says nothing about it.
+      var quality = !width ? null : width >= 3000 ? "4K" : width >= 1700 ? "1080p" : width >= 1100 ? "720p" : width >= 800 ? "480p" : "360p";
       (q.mirrors || []).forEach(function (m) {
         if (m.link) out.push({ url: m.link.indexOf("//") === 0 ? "https:" + m.link : m.link, name: m.driver, quality: quality });
       });
