@@ -622,7 +622,7 @@ var Hosts = (function () {
     [/mp4plus/i, function (u) { return packedPage(u, "Mp4Plus"); }],
     [/lolololu\./i, function (u) { return packedPage(u, "Lolololu"); }], // TukTuk Cinema's older player
     [/vidmoly\./i, function (u) { return packedPage(u, "Vidmoly"); }], // RistoAnime's main one (its SendVid links are "unavailable" clips)
-    [/\b1vid\./i, function (u) { return packedPage(u, "1Vid", "https://ahwaktv1.best/"); }], // Ahwak TV's own: opens only from there
+    [/\b1vid\./i, function (u) { return packedPage(u, "1Vid", "https://ahwaktv0.lat/"); }], // Ahwak TV's own: opens only from there
     [/fastvip\./i, function (u) { return packedPage(u, "FastVip"); }], // MyCima's
     // Kirmalk's hosts, besides VidSpeed and Mp4Plus.
     [/hdup\d+\./i, function (u) { return packedPage(u, "HDUP"); }],

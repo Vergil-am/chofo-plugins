@@ -1,5 +1,5 @@
 /*
- * Ahwak TV (ahwaktv1.best: Arabic and Turkish series, Arabic films, newer foreign ones; dubs and subs).
+ * Ahwak TV (ahwaktv0.lat: Arabic and Turkish series, Arabic films, newer foreign ones; dubs and subs).
  *
  * TMDB titles, the Arabic ones first → search.php for the film or for that very episode → its play
  * page, which lists its servers → hosts.js.
@@ -7,7 +7,7 @@
 (function (global) {
   "use strict";
 
-  var BASE = "https://ahwaktv1.best";
+  var BASE = "https://ahwaktv0.lat";
   var UA = Glue.UA;
   var DEADLINE_MS = 25000; // the app stops a plugin after 30 s
 

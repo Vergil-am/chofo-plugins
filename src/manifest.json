@@ -107,7 +107,7 @@
       "id": "ahwak",
       "name": "Ahwak TV",
       "version": "__VERSION__",
-      "description": "ahwaktv1.best: Arabic and Turkish series, Arabic films and newer foreign ones, subs or dubs",
+      "description": "ahwaktv0.lat: Arabic and Turkish series, Arabic films and newer foreign ones, subs or dubs",
       "filename": "ahwak.js",
       "supportedTypes": ["movie", "tv"],
       "contentLanguage": ["ar"],
