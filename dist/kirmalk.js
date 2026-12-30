@@ -1215,7 +1215,8 @@ globalThis.Arabic = (function (global) {
     var found = [], seen = {}, started = Date.now();
 
     async function open(hit, label, minutes) {
-      var html = await get("/watch.php?vid=" + hit.id), servers = [], count = 0, re = /data-embed="([^"]+)"/g, m;
+      var html = await get("/watch.php?vid=" + hit.id), servers = [], count = 0, m;
+      var re = /(?:data-embed|<iframe[^>]*?\ssrc)="([^"]+)"/gi; // older pages only have the video's <iframe>
       // Some Turkish dubs are cut into shorter episodes, whose numbers then mean something else.
       var length = Number((html.match(/pm_video_data\s*=\s*\{[\s\S]*?\bduration:\s*(\d+)/) || [])[1]) / 60;
       if (minutes >= 30 && length > 5 && length < minutes * 0.6) {
@@ -1224,7 +1225,7 @@ globalThis.Arabic = (function (global) {
       }
       while ((m = re.exec(html))) {
         var url = Glue.decodeHtml(m[1]);
-        url = (url.match(/src=["']([^"']+)/) || [0, url])[1].trim(); // a few are whole <iframe> tags
+        url = (url.match(/src=["']([^"']+)/i) || [0, url])[1].trim(); // a few are whole <iframe> tags
         if (url.indexOf("//") === 0) url = "https:" + url;
         if (servers.indexOf(url) < 0 && Hosts.knows(url)) servers.push(url);
       }
