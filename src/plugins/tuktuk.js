@@ -95,6 +95,8 @@
     html.replace(/data-crypt="([^"]+)"/g, function (_, c) { add(c.replace(/=+$/, "")); return _; });
     // The server list has them backwards, followed by a mark and a random word.
     html.replace(/<li[^>]*\sdata-link="([^"]+)"/g, function (_, c) { add(c.split("0REL0Y")[0].split("").reverse().join("").replace(/=+$/, "")); return _; });
+    // Newer pages: "/e/<token>", which redirects to the player.
+    html.replace(/\sdata-src="(\/e\/[^"]+)"/g, function (_, p) { if (out.indexOf(BASE + p) < 0) out.push(BASE + p); return _; });
     return out;
   }
 
@@ -103,6 +105,7 @@
 
     async function open(url, label, dub) {
       var lists = await Glue.mapLimit(players(await get(url)), 3, async function (p) {
+        if (p.indexOf(BASE + "/e/") === 0) p = (await Glue.fetchT(p, { headers: { "user-agent": Glue.UA, referer: url } }, 12000)).url;
         return /\/iframe\//.test(p) ? Hosts.megamax(p) : [{ url: p, name: "", quality: null }];
       });
       var rank = { "4K": 0, "1080p": 1, "720p": 2, "480p": 3, "360p": 4 }, taken = {};
