@@ -23,6 +23,7 @@ To get newer versions later, press **Refresh** next to the repository.
 | MySeed | films, series and anime | Arabic subs and dubs |
 | TukTuk Cinema | films, series and anime | Arabic subs and dubs |
 | MyCima | films, series and anime | Arabic subs and dubs |
+| FaselHD (asks to pass a Cloudflare check) | films, series, anime and TV shows | Arabic subs, some dubs |
 | EgyBest | films and series | Arabic subs and dubs |
 | Ahwak TV | Arabic and Turkish series, films | Arabic, subs and dubs |
 | Kirmalk | Arabic and Turkish series and films | Arabic, dubs and subs |

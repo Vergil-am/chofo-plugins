@@ -64,6 +64,16 @@
       "enabled": true
     },
     {
+      "id": "faselhd",
+      "name": "FaselHD",
+      "version": "__VERSION__",
+      "description": "faselhd.cc: films, series and anime with Arabic subs or dubs, 1080p / 720p / 360p. Needs its Cloudflare check passed",
+      "filename": "faselhd.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "mycima",
       "name": "MyCima",
       "version": "__VERSION__",
