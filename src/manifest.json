@@ -24,6 +24,16 @@
       "enabled": true
     },
     {
+      "id": "animeblkom",
+      "name": "AnimeBlkom",
+      "version": "__VERSION__",
+      "description": "animeblkom.net: anime series and films with Arabic subs, up to 1080p. Needs its Cloudflare check passed",
+      "filename": "animeblkom.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "ristoanime",
       "name": "RistoAnime",
       "version": "__VERSION__",

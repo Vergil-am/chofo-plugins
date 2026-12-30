@@ -71,7 +71,7 @@ var Glue = (function (global) {
     });
     // Kitsu's own slug ("jujutsu-kaisen-tv") as a last resort.
     if (a.slug) add(a.slug.replace(/-(tv|ova|ona|movie)$/, "").replace(/-/g, " "));
-    return { titles: titles, season: season, subtype: a.subtype, episodeCount: a.episodeCount };
+    return { titles: titles, season: season, subtype: a.subtype, episodeCount: a.episodeCount, year: Number(String(a.startDate || "").slice(0, 4)) || null };
   }
 
   function slugify(s) {

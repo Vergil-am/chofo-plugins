@@ -19,6 +19,7 @@ To get newer versions later, press **Refresh** next to the repository.
 |---|---|---|
 | Anime4up, WitAnime, Anime3rb, Anime Slayer, Animeify | anime | Arabic subs |
 | RistoAnime | anime series and films | Arabic subs |
+| AnimeBlkom (asks to pass a Cloudflare check) | anime series and films | Arabic subs |
 | EgyDead | films, series and anime | Arabic subs and dubs |
 | MySeed | films, series and anime | Arabic subs and dubs |
 | TukTuk Cinema | films, series and anime | Arabic subs and dubs |
