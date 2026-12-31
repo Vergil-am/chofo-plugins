@@ -54,6 +54,16 @@
       "enabled": true
     },
     {
+      "id": "animewitcher",
+      "name": "AnimeWitcher",
+      "version": "__VERSION__",
+      "description": "animewitcher.com: anime series and films with Arabic subs, MP4 1080p / 720p / 480p from MediaFire and Pixeldrain",
+      "filename": "animewitcher.js",
+      "supportedTypes": ["movie", "tv"],
+      "contentLanguage": ["ar"],
+      "enabled": true
+    },
+    {
       "id": "ristoanime",
       "name": "RistoAnime",
       "version": "__VERSION__",

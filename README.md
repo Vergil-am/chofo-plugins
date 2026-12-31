@@ -20,6 +20,7 @@ To get newer versions later, press **Refresh** next to the repository.
 | Anime4up, WitAnime, Anime3rb, Anime Slayer, Animeify | anime | Arabic subs |
 | Kawaii Anime | anime series and films | Arabic and English subs |
 | Shahiid Anime | anime series and films | Arabic subs, many dubs |
+| AnimeWitcher | anime series and films | Arabic subs |
 | RistoAnime | anime series and films | Arabic subs |
 | AnimeBlkom (asks to pass a Cloudflare check) | anime series and films | Arabic subs |
 | EgyDead | films, series and anime | Arabic subs and dubs |
@@ -58,3 +59,6 @@ To add a site, create `src/plugins/<name>.js`, list it in `src/manifest.json` an
 exports `getStreams(tmdbId, type, season, episode)`, and calls `Glue.emit(stream)` for each stream so
 it shows up straight away. If a video's server can seek but doesn't send `Accept-Ranges`, set
 `hidesSeeking: true` on the stream.
+
+Mega's files are encrypted, so its links (`https://mega.nz/file/…#key`) only play in app versions that
+decrypt them. Those set the global `APP_FEATURES = ["mega"]`; without it, `Hosts.resolve` returns none.

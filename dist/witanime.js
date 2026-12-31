@@ -448,6 +448,36 @@ var Hosts = (function () {
   }
 
   /** Streamtape: the page builds the file link from two string pieces in a script. */
+  /** Whether the app can play Mega's links: their files are encrypted, so it has to decrypt them as they play. */
+  function playsMega() {
+    return typeof APP_FEATURES !== "undefined" && [].concat(APP_FEATURES).indexOf("mega") >= 0;
+  }
+
+  /** A Mega link stays as it is ("…/file/id#key"): the app opens it. Here, only its name is read, for the quality. */
+  async function mega(url) {
+    var m = url.match(/mega\.(?:co\.)?nz\/(?:(?:file|embed)\/([\w-]+)#|#!([\w-]+)!)([\w-]{43})/i);
+    if (!m || !playsMega()) return [];
+    var id = m[1] || m[2];
+    var info = await postJson("https://g.api.mega.co.nz/cs?id=" + Math.floor(Math.random() * 1e9), [{ a: "g", p: id }]);
+    info = Array.isArray(info) ? info[0] : info;
+    if (!info || !info.s) throw new Error("mega: " + (info === -9 || info === -16 ? "gone" : "error " + JSON.stringify(info)));
+    // Not one(): the id and the key are random letters, which say nothing about the quality.
+    return [{ url: "https://mega.nz/file/" + id + "#" + m[3], headers: {}, quality: Glue.resolution(megaName(info.at, m[3])) || "Auto", host: "Mega" }];
+  }
+
+  /** The file's name, from its encrypted attributes: MEGA{"n":"…"}. */
+  function megaName(attributes, key) {
+    try {
+      var C = cryptoJs(), base64 = function (s) { return C.enc.Base64.parse(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); };
+      var k = base64(key).words;
+      var aes = C.lib.WordArray.create([k[0] ^ k[4], k[1] ^ k[5], k[2] ^ k[6], k[3] ^ k[7]], 16);
+      var plain = C.AES.decrypt({ ciphertext: base64(attributes) }, aes, { iv: C.lib.WordArray.create([0, 0, 0, 0], 16), mode: C.mode.CBC, padding: C.pad.NoPadding });
+      return JSON.parse(C.enc.Utf8.stringify(plain).replace(/^MEGA/, "").replace(/\0+$/, "")).n || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
   async function streamtape(url) {
     var m = url.match(/\/(?:e|v)\/([\w-]+)/);
     var page = m ? "https://streamtape.com/e/" + m[1] : url;
@@ -872,6 +902,7 @@ var Hosts = (function () {
   }
 
   var TABLE = [
+    [/mega\.(co\.)?nz\//i, mega], // first: its links end in random letters, which could look like another host
     [/mediafire/i, mediafire],
     [/mp4upload/i, mp4upload],
     [/ok\.ru/i, okru],
@@ -953,7 +984,7 @@ var Hosts = (function () {
     return TABLE.some(function (t) { return t[0].test(url); });
   }
 
-  return { resolve: resolve, direct: direct, mediafire: mediafire, anyPage: anyPage, megamax: megamax, knows: knows, isArchive: isArchive };
+  return { resolve: resolve, direct: direct, mediafire: mediafire, anyPage: anyPage, megamax: megamax, knows: knows, playsMega: playsMega, isArchive: isArchive };
 })();
 
 /*
@@ -981,10 +1012,10 @@ var Hosts = (function () {
   var TIERS = { "4K": "4K", FHD: "1080p", HD: "720p", SD: "480p" };
   var RANK = { FHD: 0, HD: 1, "4K": 2, SD: 3 };
 
-  // Best first: hosts that give several qualities or a fast file. Mega isn't here: its files are
-  // encrypted and only play through a decrypting server, which plugins don't have.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload"];
-  var SKIP = ["mega", "linkbox", "transfer"];
+  // Best first: hosts that give several qualities or a fast file. Mega is last (it limits how much one
+  // can watch), and skipped by app versions that can't decrypt its files.
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload", "mega"];
+  var SKIP = ["linkbox", "transfer"].concat(Hosts.playsMega() ? [] : ["mega"]);
   var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
   var DEADLINE_MS = 28000; // the app stops a plugin after 30 s

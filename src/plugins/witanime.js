@@ -23,10 +23,10 @@
   var TIERS = { "4K": "4K", FHD: "1080p", HD: "720p", SD: "480p" };
   var RANK = { FHD: 0, HD: 1, "4K": 2, SD: 3 };
 
-  // Best first: hosts that give several qualities or a fast file. Mega isn't here: its files are
-  // encrypted and only play through a decrypting server, which plugins don't have.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload"];
-  var SKIP = ["mega", "linkbox", "transfer"];
+  // Best first: hosts that give several qualities or a fast file. Mega is last (it limits how much one
+  // can watch), and skipped by app versions that can't decrypt its files.
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload", "mega"];
+  var SKIP = ["linkbox", "transfer"].concat(Hosts.playsMega() ? [] : ["mega"]);
   var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
   var DEADLINE_MS = 28000; // the app stops a plugin after 30 s
