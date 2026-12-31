@@ -6,6 +6,7 @@
  * What the site insists on:
  * - `sec-ch-ua` naming the same Chrome version as the User-Agent, else /sources answers 404
  * - no Referer on the gate
+ * - `X-Watch-Page` when unlocking a server: a checksum of the server list's `page` and the token, else 404
  * - about 15 requests a minute, not in bursts. A server takes two, so requests go one a second,
  *   servers are opened best first until the minute's requests are used, and the first 429 ends
  *   the run with what was found.
@@ -95,7 +96,7 @@
         });
       });
     });
-    return { servers: servers, ajax: ajax };
+    return { servers: servers, ajax: ajax, page: typeof data.page === "string" ? data.page : "" };
   }
 
   /** The servers in the order to open them: originals before dubs, each host once before a host's second quality. */
@@ -117,9 +118,20 @@
       .map(function (x) { return x.s; });
   }
 
+  /** The site's checksum (its app.js): FNV-1a with two seeds, over the list's [page] around the server's token. */
+  function watchPage(page, token) {
+    // The empty part is where its player says why nobody is watching (a hidden tab).
+    var text = [page, token, "", page].join("|");
+    return [0x811c9dc5, 0x9747b28c].map(function (h) {
+      for (var i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+      return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+    }).join("");
+  }
+
   /** Unlocks the server's token for this session, then reads where its gate redirects to. */
-  async function hostUrl(request, server, ajax) {
-    var unlocked = await request("/watch/" + server.kind + "-source/" + server.token, { method: "POST", headers: ajax });
+  async function hostUrl(request, server, list) {
+    var headers = list.page ? Object.assign({ "x-watch-page": watchPage(list.page, server.token) }, list.ajax) : list.ajax;
+    var unlocked = await request("/watch/" + server.kind + "-source/" + server.token, { method: "POST", headers: headers });
     if (!unlocked.ok) throw new Error("source HTTP " + unlocked.status);
     var gate = "/watch/" + server.kind + "-gate/" + server.token;
     var res = await request(gate, { redirect: "manual" });
@@ -165,7 +177,7 @@
       var pending = [];
       for (var i = 0; i < chosen.length && request.count + 2 <= MAX_REQUESTS; i++) {
         try {
-          var url = await hostUrl(request, chosen[i], list.ajax);
+          var url = await hostUrl(request, chosen[i], list);
           // The host is read while the next gate opens.
           pending.push(hostStreams(url, chosen[i], title).then(function (streams) {
             streams.forEach(function (s) {
