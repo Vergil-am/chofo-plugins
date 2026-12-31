@@ -6,14 +6,17 @@
  * episode → POST View=1 shows the page's servers → hosts.js. MegaMax is a list of mirrors: every
  * quality on several hosts.
  *
+ * The whole site is behind Cloudflare's check. The app shows it to the user, then sends the cookies
+ * with every request. In node it answers 403 without them.
+ *
  * Byse (Filemoon) is left out: it wants a signed browser attestation and a captcha.
  */
 (function (global) {
   "use strict";
 
-  // egydead.live leads to the current numbered domain, so a move to tv11 needs no update.
+  // egydead.live leads to the current numbered domain, so a move to tv13 needs no update.
   var HOME = "https://egydead.live/";
-  var DEFAULT_BASE = "https://tv10.egydead.live";
+  var DEFAULT_BASE = "https://tv12.egydead.live";
   var UA = Glue.UA;
   var DEADLINE_MS = 25000; // the app stops a plugin after 30 s
   var MAX_LINKS = 14;
@@ -23,6 +26,7 @@
   async function get(url, options) {
     options = options || {};
     var res = await Glue.fetchT(url, Object.assign({}, options, { headers: Object.assign({ "user-agent": UA }, options.headers || {}) }), 12000);
+    if (res.headers.get("cf-mitigated") === "challenge") throw new Error("Cloudflare's check wasn't passed");
     if (!res.ok) throw new Error("HTTP " + res.status + " for " + url);
     return { url: res.url || url, text: await res.text() };
   }
@@ -95,6 +99,35 @@
     return [];
   }
 
+  /** The year a film's, season's or show's page gives. */
+  async function pageYear(url) {
+    var m = (await get(url)).text.match(/<a href="[^"]*\/year\/((?:19|20)\d\d)\/?"/);
+    return m ? Number(m[1]) : null;
+  }
+
+  /**
+   * The seasons of a show listed by its short name: "Frieren" for "Frieren: Beyond Journey's End". Another
+   * show can have that name ("Fullmetal Alchemist"), so the page's year has to be [year]: the season's own,
+   * or with [ofShow] the whole show's.
+   */
+  async function findShortNamed(base, titles, season, year, ofShow) {
+    var short = titles.map(function (t) { return (t.match(/^([^:]+):\s/) || [])[1]; }).filter(function (t, i, all) { return t && all.indexOf(t) === i; });
+    for (var i = 0; year && i < short.length && i < 2; i++) {
+      var hits = await findSeasons(base, [short[i]], season), right = [];
+      for (var j = 0; j < hits.length && j < 2; j++) {
+        var page = hits[j].url;
+        if (ofShow && season > 1) {
+          var first = (await findSeasons(base, [short[i]], 1))[0];
+          if (!first) continue;
+          page = first.url;
+        }
+        if (await pageYear(page) === year) right.push(hits[j]);
+      }
+      if (right.length) return right;
+    }
+    return [];
+  }
+
   /** The page of [episode] on a season's page. */
   async function episodeUrl(seasonUrl, episode) {
     var html = (await get(seasonUrl)).text, at = html.indexOf("EpsList");
@@ -157,6 +190,7 @@
       if (global.KITSU_ID) {
         var info = await Glue.kitsuInfo(global.KITSU_ID);
         titles = info.titles;
+        year = info.year;
         isMovie = isMovie || info.subtype === "movie";
         wanted = [{ s: info.season, e: episode || 1 }];
         // The site numbers seasons as TVDB does, which can differ from Kitsu's entries.
@@ -172,12 +206,13 @@
       var base = await home;
 
       if (isMovie) {
-        var films = await findMovies(base, titles, year);
+        var films = await findMovies(base, titles, global.KITSU_ID ? null : year);
         await Promise.all(films.slice(0, 2).map(function (f) { return open({ url: f.url, label: f.title, dub: f.dub }); }));
         return;
       }
       for (var i = 0; i < wanted.length && !found.length; i++) {
         var w = wanted[i], seasons = await findSeasons(base, titles, w.s);
+        if (!seasons.length) seasons = await findShortNamed(base, titles, w.s, year, !global.KITSU_ID);
         await Promise.all(seasons.slice(0, 2).map(async function (s) {
           var url = await episodeUrl(s.url, w.e);
           if (url) await open({ url: url, label: titles[0] + " · S" + w.s + "E" + w.e, dub: s.dub });

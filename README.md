@@ -23,7 +23,7 @@ To get newer versions later, press **Refresh** next to the repository.
 | AnimeWitcher | anime series and films | Arabic subs |
 | RistoAnime | anime series and films | Arabic subs |
 | AnimeBlkom (asks to pass a Cloudflare check) | anime series and films | Arabic subs |
-| EgyDead | films, series and anime | Arabic subs and dubs |
+| EgyDead (asks to pass a Cloudflare check) | films, series and anime | Arabic subs and dubs |
 | MySeed | films, series and anime | Arabic subs and dubs |
 | TukTuk Cinema | films, series and anime | Arabic subs and dubs |
 | MyCima | films, series and anime | Arabic subs and dubs |

@@ -1,12 +1,12 @@
 {
   "name": "Chofo anime plugins",
-  "version": "0.1.1798737366",
+  "version": "0.1.1798738680",
   "description": "Anime, films and series, mostly with Arabic subs or dubs",
   "scrapers": [
     {
       "id": "anime4up",
       "name": "Anime4up",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "animee4up.com: HLS from its own servers, MP4 from mp4upload / mixdrop",
       "filename": "anime4up.js",
       "supportedTypes": ["movie", "tv"],
@@ -16,7 +16,7 @@
     {
       "id": "witanime",
       "name": "WitAnime",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "witanime.site (yuzono): Arabic subs from Yonaplay, Videa, Hgcloud, Mp4upload and more",
       "filename": "witanime.js",
       "supportedTypes": ["movie", "tv"],
@@ -26,7 +26,7 @@
     {
       "id": "animeblkom",
       "name": "AnimeBlkom",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "animeblkom.net: anime series and films with Arabic subs, up to 1080p. Needs its Cloudflare check passed",
       "filename": "animeblkom.js",
       "supportedTypes": ["movie", "tv"],
@@ -36,7 +36,7 @@
     {
       "id": "kawaii",
       "name": "Kawaii Anime",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "kawaiianime.cc: anime series and films, 1080p, with Arabic and English subtitles",
       "filename": "kawaii.js",
       "supportedTypes": ["movie", "tv"],
@@ -46,7 +46,7 @@
     {
       "id": "shahiid",
       "name": "Shahiid Anime",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "shahiid-anime.net: anime series and films with Arabic subs, many with Arabic dubs too, up to 1080p",
       "filename": "shahiid.js",
       "supportedTypes": ["movie", "tv"],
@@ -56,7 +56,7 @@
     {
       "id": "animewitcher",
       "name": "AnimeWitcher",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "animewitcher.com: anime series and films with Arabic subs, MP4 1080p / 720p / 480p from MediaFire and Pixeldrain",
       "filename": "animewitcher.js",
       "supportedTypes": ["movie", "tv"],
@@ -66,7 +66,7 @@
     {
       "id": "ristoanime",
       "name": "RistoAnime",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "ristoanime.cc: anime series and films with Arabic subs",
       "filename": "ristoanime.js",
       "supportedTypes": ["movie", "tv"],
@@ -76,8 +76,8 @@
     {
       "id": "egydead",
       "name": "EgyDead",
-      "version": "0.1.1798737366",
-      "description": "egydead.live (yuzono): films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p",
+      "version": "0.1.1798738680",
+      "description": "egydead.live (yuzono): films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p. Needs its Cloudflare check passed",
       "filename": "egydead.js",
       "supportedTypes": ["movie", "tv"],
       "contentLanguage": ["ar"],
@@ -86,7 +86,7 @@
     {
       "id": "myseed",
       "name": "MySeed",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "myseed.sbs (ArabSeed): films, series and anime with Arabic subs or dubs, MP4 1080p / 720p / 480p",
       "filename": "myseed.js",
       "supportedTypes": ["movie", "tv"],
@@ -96,7 +96,7 @@
     {
       "id": "tuktuk",
       "name": "TukTuk Cinema",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "tuktukcinemas.com: films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p",
       "filename": "tuktuk.js",
       "supportedTypes": ["movie", "tv"],
@@ -106,7 +106,7 @@
     {
       "id": "faselhd",
       "name": "FaselHD",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "faselhd.cc: films, series and anime with Arabic subs or dubs, 1080p / 720p / 360p. Needs its Cloudflare check passed",
       "filename": "faselhd.js",
       "supportedTypes": ["movie", "tv"],
@@ -116,7 +116,7 @@
     {
       "id": "mycima",
       "name": "MyCima",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "mycima.fly: films, series and anime with Arabic subs or dubs, 720p, some 1080p",
       "filename": "mycima.js",
       "supportedTypes": ["movie", "tv"],
@@ -126,7 +126,7 @@
     {
       "id": "egybest",
       "name": "EgyBest",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "egybest.la: films and series with Arabic subs or dubs, HLS, mostly 720p",
       "filename": "egybest.js",
       "supportedTypes": ["movie", "tv"],
@@ -136,7 +136,7 @@
     {
       "id": "ahwak",
       "name": "Ahwak TV",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "ahwaktv0.lat: Arabic and Turkish series, Arabic films and newer foreign ones, subs or dubs",
       "filename": "ahwak.js",
       "supportedTypes": ["movie", "tv"],
@@ -146,7 +146,7 @@
     {
       "id": "kirmalk",
       "name": "Kirmalk",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "maz.kirmalk.com: Arabic and Turkish series and films, dubbed or with Arabic subs",
       "filename": "kirmalk.js",
       "supportedTypes": ["movie", "tv"],
@@ -156,7 +156,7 @@
     {
       "id": "laroza",
       "name": "Laroza",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "laroza-tv.space: Arabic, Turkish, Indian and Western series and films, Arabic subs and dubs, mostly 720p",
       "filename": "laroza.js",
       "supportedTypes": ["movie", "tv"],
@@ -166,7 +166,7 @@
     {
       "id": "filmcity",
       "name": "FilmCity12",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "filmcity12.com: films and series with Arabic subs, one file each from Yandex Disk",
       "filename": "filmcity.js",
       "supportedTypes": ["movie", "tv"],
@@ -176,7 +176,7 @@
     {
       "id": "anime3rb",
       "name": "Anime3rb",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "anime3rb.com (ani-cli-arabic): Arabic subs, MP4 1080p / 720p / 480p from vid3rb",
       "filename": "anime3rb.js",
       "supportedTypes": ["movie", "tv"],
@@ -186,7 +186,7 @@
     {
       "id": "animeslayer",
       "name": "Anime Slayer",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "anslayer.com (ani-cli-arabic): Arabic subs, its own CDN plus MediaFire / Mp4Upload / OK.ru",
       "filename": "animeslayer.js",
       "supportedTypes": ["movie", "tv"],
@@ -196,7 +196,7 @@
     {
       "id": "animeify",
       "name": "Animeify",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "animeify.net (ani-cli-arabic): Arabic subs, MediaFire 1080p / 720p / 480p",
       "filename": "animeify.js",
       "supportedTypes": ["movie", "tv"],
@@ -206,7 +206,7 @@
     {
       "id": "hianime",
       "name": "HiAnime",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "HiAnime's ZokoAnime server (ani-cli-arabic): English sub and dub, HLS, with subtitles",
       "filename": "hianime.js",
       "supportedTypes": ["movie", "tv"],
@@ -216,7 +216,7 @@
     {
       "id": "stardima",
       "name": "Stardima",
-      "version": "0.1.1798737366",
+      "version": "0.1.1798738680",
       "description": "stardima (ani-cli-arabic): Arabic dubs and subs of anime, cartoons and films",
       "filename": "stardima.js",
       "supportedTypes": ["movie", "tv"],

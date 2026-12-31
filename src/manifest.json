@@ -77,7 +77,7 @@
       "id": "egydead",
       "name": "EgyDead",
       "version": "__VERSION__",
-      "description": "egydead.live (yuzono): films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p",
+      "description": "egydead.live (yuzono): films, series and anime with Arabic subs or dubs, 1080p / 720p / 480p. Needs its Cloudflare check passed",
       "filename": "egydead.js",
       "supportedTypes": ["movie", "tv"],
       "contentLanguage": ["ar"],
