@@ -1032,11 +1032,10 @@ var Hosts = (function () {
   var RANK = { FHD: 0, HD: 1, "4K": 2, SD: 3 };
 
   // Best first: hosts that give several qualities or a fast file. Last: Mega limits how much one
-  // can watch (and is skipped by app versions that can't decrypt it), Workupload can't seek, and the
-  // site's MediaFire files are ZIPs.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "hexload", "gofile", "4shared", "mega", "workupload", "mediafire"];
-  // Asking for wahmi ("fake") always got a 429, which would end the run.
-  var SKIP = ["linkbox", "transfer", "wahmi"].concat(Hosts.playsMega() ? [] : ["mega"]);
+  // can watch (and is skipped by app versions that can't decrypt it), and Workupload can't seek.
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "hexload", "gofile", "4shared", "mega", "workupload"];
+  // The site's MediaFire files are ZIPs. Asking for wahmi ("fake") always got a 429, which would end the run.
+  var SKIP = ["linkbox", "transfer", "mediafire", "wahmi"].concat(Hosts.playsMega() ? [] : ["mega"]);
   var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
   var DEADLINE_MS = 28000; // the app stops a plugin after 30 s
