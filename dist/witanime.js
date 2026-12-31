@@ -478,6 +478,23 @@ var Hosts = (function () {
     }
   }
 
+  /** Asks for the file the way the page's own player does; only its download button has a captcha. */
+  async function hexload(url) {
+    var id = (url.match(/hexload\.com\/(?:embed-)?([a-z0-9]{12})/i) || [])[1];
+    if (!id) return [];
+    var info = await json("https://hexload.com/download", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded", referer: "https://hexload.com/" + id },
+      body: "op=download3&id=" + id + "&ajax=1&method_free=1&dataType=json"
+    });
+    var file = info.result || {};
+    if (info.msg !== "OK" || !file.url) throw new Error("hexload: " + (info.msg || "no file"));
+    // The link ends in the file's name, spaces and brackets included. Its server can seek but doesn't say so.
+    var link = encodeURI(file.url).replace(/\[/g, "%5B").replace(/\]/g, "%5D").replace(/%25([0-9a-f]{2})/gi, "%$1");
+    return one(link, { "User-Agent": UA, Referer: "https://hexload.com/" }, file.file_name, "Hexload")
+      .map(function (l) { return Object.assign(l, { quality: Glue.resolution(file.file_name) || "Auto", hidesSeeking: true }); });
+  }
+
   async function streamtape(url) {
     var m = url.match(/\/(?:e|v)\/([\w-]+)/);
     var page = m ? "https://streamtape.com/e/" + m[1] : url;
@@ -933,6 +950,7 @@ var Hosts = (function () {
     [/goodstream/i, goodstream],
     [/drive\.google|drive\.usercontent\.google/i, gdrive],
     [/pixeldrain/i, pixeldrain],
+    [/hexload/i, hexload],
     [/streamtape|strtape|stape|tapecontent/i, streamtape],
     // EgyBest's hosts. Their links only answer to the user agent that opened the page.
     [/egybestvid/i, function (u) { return packedPage(u, "EgyBestVid"); }],
@@ -1015,8 +1033,9 @@ var Hosts = (function () {
 
   // Best first: hosts that give several qualities or a fast file. Mega is last (it limits how much one
   // can watch), and skipped by app versions that can't decrypt its files.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload", "mega"];
-  var SKIP = ["linkbox", "transfer"].concat(Hosts.playsMega() ? [] : ["mega"]);
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "hexload", "gofile", "mediafire", "4shared", "workupload", "mega"];
+  // Asking for wahmi ("fake") always got a 429, which would end the run.
+  var SKIP = ["linkbox", "transfer", "wahmi"].concat(Hosts.playsMega() ? [] : ["mega"]);
   var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
   var DEADLINE_MS = 28000; // the app stops a plugin after 30 s
@@ -1144,7 +1163,8 @@ var Hosts = (function () {
         url: l.url,
         quality: l.quality && l.quality !== "Auto" ? l.quality : TIERS[server.tier] || "Auto",
         provider: host,
-        headers: l.headers
+        headers: l.headers,
+        hidesSeeking: !!l.hidesSeeking
       };
     });
   }

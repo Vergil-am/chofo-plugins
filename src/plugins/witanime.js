@@ -26,8 +26,9 @@
 
   // Best first: hosts that give several qualities or a fast file. Mega is last (it limits how much one
   // can watch), and skipped by app versions that can't decrypt its files.
-  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "gofile", "mediafire", "4shared", "workupload", "mega"];
-  var SKIP = ["linkbox", "transfer"].concat(Hosts.playsMega() ? [] : ["mega"]);
+  var SERVERS = ["yonaplay", "videa", "hgcloud", "ok", "google", "mp4upload", "videas", "pixeldrain", "hexload", "gofile", "mediafire", "4shared", "workupload", "mega"];
+  // Asking for wahmi ("fake") always got a 429, which would end the run.
+  var SKIP = ["linkbox", "transfer", "wahmi"].concat(Hosts.playsMega() ? [] : ["mega"]);
   var MAX_REQUESTS = 15; // the 16th in a minute was refused
   var GAP_MS = 1100;
   var DEADLINE_MS = 28000; // the app stops a plugin after 30 s
@@ -155,7 +156,8 @@
         url: l.url,
         quality: l.quality && l.quality !== "Auto" ? l.quality : TIERS[server.tier] || "Auto",
         provider: host,
-        headers: l.headers
+        headers: l.headers,
+        hidesSeeking: !!l.hidesSeeking
       };
     });
   }
